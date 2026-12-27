@@ -15,7 +15,7 @@ Each project lives in its own directory under `projects/` with source code, test
 
 | Day | Project | Track | Stack | Status |
 | --- | --- | --- | --- | --- |
-| — | *(No projects committed yet — next run builds `001-mini-kv-engine`)* | — | — | Pending |
+| 1 | [001-mini-kv-engine](projects/001-mini-kv-engine/) | Systems | Python 3.12 (stdlib) | Complete (13 tests passing) |
 
 ## Conventions
 
