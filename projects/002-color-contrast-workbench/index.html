@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Color Contrast Workbench</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Tool 002 · Accessibility &amp; Type</p>
+        <h1>Color Contrast Workbench</h1>
+      </div>
+      <div class="masthead-controls">
+        <label class="inline-field">
+          <span>Metric</span>
+          <select id="metric-select">
+            <option value="wcag">WCAG 2.1 Ratio</option>
+            <option value="apca">APCA Lc (0.0.98G)</option>
+          </select>
+        </label>
+        <label class="inline-field">
+          <span>Vision</span>
+          <select id="cvd-select">
+            <option value="none">Standard</option>
+            <option value="protanopia">Protanopia</option>
+            <option value="deuteranopia">Deuteranopia</option>
+            <option value="tritanopia">Tritanopia</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="rail" aria-label="Palette editor">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Palette</h2>
+            <select id="preset-select" aria-label="Load preset palette"></select>
+          </div>
+
+          <div id="swatch-list" class="swatch-list"></div>
+
+          <form id="add-swatch-form" class="add-form">
+            <input
+              id="new-name"
+              type="text"
+              placeholder="Token name"
+              aria-label="New token name"
+              required
+            />
+            <input
+              id="new-hex"
+              type="text"
+              value="#3c4f3d"
+              placeholder="#3c4f3d"
+              aria-label="New hex color"
+              required
+            />
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Summary</h2>
+            <span class="mono muted" id="pair-count">0 pairs</span>
+          </div>
+          <dl class="summary-grid" id="summary-stats">
+            <div>
+              <dt>AAA (7:1+)</dt>
+              <dd id="stat-aaa">0</dd>
+            </div>
+            <div>
+              <dt>AA (4.5:1+)</dt>
+              <dd id="stat-aa">0</dd>
+            </div>
+            <div>
+              <dt>AA Large</dt>
+              <dd id="stat-aal">0</dd>
+            </div>
+            <div>
+              <dt>Fail (&lt;3:1)</dt>
+              <dd id="stat-fail">0</dd>
+            </div>
+          </dl>
+        </section>
+      </aside>
+
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Contrast Matrix</h2>
+              <p class="panel-sub">Rows are foreground text. Columns are background surfaces. Select any cell to inspect.</p>
+            </div>
+            <label class="toggle-line">
+              <input id="hide-self-toggle" type="checkbox" checked />
+              <span>Dim identical pairs</span>
+            </label>
+          </div>
+          <div class="matrix-wrap">
+            <table id="contrast-matrix" class="matrix"></table>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Selected pair inspector">
+          <div class="panel-head">
+            <div>
+              <h2>Pair Inspector</h2>
+              <p class="panel-sub" id="inspector-caption">Select a matrix cell to inspect legibility and adjust lightness.</p>
+            </div>
+            <div class="inspector-actions">
+              <button type="button" class="btn" id="swap-pair-btn">Swap</button>
+              <button type="button" class="btn" id="fix-aa-btn">Fix to AA</button>
+              <button type="button" class="btn btn-primary" id="fix-aaa-btn">Fix to AAA</button>
+            </div>
+          </div>
+
+          <div class="inspector-grid">
+            <div id="specimen" class="specimen">
+              <p class="spec-eyebrow" id="spec-meta">Foreground on Background</p>
+              <h3 class="spec-display">Measure contrast against real type, not abstract blocks.</h3>
+              <p class="spec-body">
+                Good reading contrast reduces eye strain across long documents, dense tables, and
+                quiet utility interfaces. Check small captions and secondary labels alongside headings.
+              </p>
+              <div class="spec-row">
+                <span class="spec-caption">Caption 12px · Tabular 0123456789</span>
+                <span class="spec-pill" id="spec-chip">Control label</span>
+              </div>
+            </div>
+
+            <div class="readout">
+              <div class="metric-block">
+                <span class="metric-label">WCAG 2.1</span>
+                <strong class="metric-value mono" id="readout-wcag">—</strong>
+                <span class="badge" id="readout-wcag-grade">—</span>
+              </div>
+              <div class="metric-block">
+                <span class="metric-label">APCA Lc</span>
+                <strong class="metric-value mono" id="readout-apca">—</strong>
+                <span class="badge" id="readout-apca-grade">—</span>
+              </div>
+              <div class="pair-swatches">
+                <div>
+                  <span class="metric-label">Foreground</span>
+                  <div class="pair-chip">
+                    <span class="swatch-dot" id="fg-dot"></span>
+                    <span id="fg-readout" class="mono">—</span>
+                  </div>
+                </div>
+                <div>
+                  <span class="metric-label">Background</span>
+                  <div class="pair-chip">
+                    <span class="swatch-dot" id="bg-dot"></span>
+                    <span id="bg-readout" class="mono">—</span>
+                  </div>
+                </div>
+              </div>
+              <p class="readout-note" id="autofix-note"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab is-active" data-export="css">CSS Variables</button>
+              <button type="button" class="tab" data-export="json">JSON Tokens</button>
+              <button type="button" class="tab" data-export="csv">CSV Matrix</button>
+            </div>
+            <div class="inspector-actions">
+              <button type="button" class="btn" id="copy-export-btn">Copy</button>
+              <button type="button" class="btn btn-primary" id="download-export-btn">Download</button>
+            </div>
+          </div>
+          <pre id="export-output" class="export-code"></pre>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
