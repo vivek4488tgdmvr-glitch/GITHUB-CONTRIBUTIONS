@@ -7,7 +7,7 @@ When the list runs low (fewer than 5 unchecked items), append new advanced items
 ## Queue
 
 - [x] `001-mini-kv-engine` — **Systems (Python)**: Embedded key-value store with append-only WAL, in-memory index, TTL expiry, compaction, snapshot/restore, and crash-recovery tests.
-- [ ] `002-color-contrast-workbench` — **Web Tool (HTML/CSS/JS, Editorial Print palette)**: Accessible palette builder and WCAG APCA/2.1 contrast matrix generator with export to CSS custom properties and JSON.
+- [x] `002-color-contrast-workbench` — **Web Tool (HTML/CSS/JS, Editorial Print palette)**: Accessible palette builder and WCAG APCA/2.1 contrast matrix generator with export to CSS custom properties and JSON.
 - [ ] `003-log-query-cli` — **CLI (Python)**: Structured log analyzer supporting JSONL and Common Log Format with filter expressions, time-window histograms, percentiles, and ANSI-safe tabular output.
 - [ ] `004-flowfield-pathfinder` — **Simulation (Canvas, Drafting Vellum palette)**: Real-time multi-agent pathfinding lab comparing Dijkstra flow fields, A*, and JPS with obstacle painting, cost weights, and frame-time readout.
 - [ ] `005-cron-expr-engine` — **Systems (Python)**: Full cron expression parser, validator, natural-language formatter, next-N fire calculator, timezone-aware DST edge-case handling, and test suite.
