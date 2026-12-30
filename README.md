@@ -17,6 +17,7 @@ Each project lives in its own directory under `projects/` with source code, test
 | --- | --- | --- | --- | --- |
 | 1 | [001-mini-kv-engine](projects/001-mini-kv-engine/) | Systems | Python 3.12 (stdlib) | Complete (13 tests passing) |
 | 2 | [002-color-contrast-workbench](projects/002-color-contrast-workbench/) | Web Tool | HTML/CSS/JS (ES modules) | Complete (6 tests passing) |
+| 3 | [003-log-query-cli](projects/003-log-query-cli/) | CLI | Python 3.12 (stdlib) | Complete (34 tests passing) |
 
 ## Conventions
 
