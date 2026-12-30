@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-28T10:00:05Z","level":"info","service":"auth","status":200,"latency_ms":12.4,"http":{"method":"POST","path":"/v1/login"},"message":"user authenticated"}
+{"timestamp":"2026-12-28T10:00:42Z","level":"info","service":"billing","status":200,"latency_ms":45.0,"http":{"method":"GET","path":"/v1/invoices"},"message":"listed invoices"}
+{"timestamp":"2026-12-28T10:01:10Z","level":"warn","service":"auth","status":429,"latency_ms":8.1,"http":{"method":"POST","path":"/v1/login"},"message":"rate limit exceeded"}
+{"timestamp":"2026-12-28T10:01:55Z","level":"error","service":"billing","status":502,"latency_ms":310.5,"http":{"method":"POST","path":"/v1/charge"},"message":"upstream gateway timeout"}
+{"timestamp":"2026-12-28T10:02:12Z","level":"info","service":"search","status":200,"latency_ms":28.7,"http":{"method":"GET","path":"/v1/search"},"message":"query ok"}
+{"timestamp":"2026-12-28T10:02:49Z","level":"error","service":"billing","status":500,"latency_ms":512.0,"http":{"method":"POST","path":"/v1/charge"},"message":"database deadlock"}
+{"timestamp":"2026-12-28T10:03:05Z","level":"info","service":"search","status":200,"latency_ms":19.3,"http":{"method":"GET","path":"/v1/search"},"message":"query ok"}
+{"timestamp":"2026-12-28T10:03:40Z","level":"error","service":"auth","status":503,"latency_ms":198.4,"http":{"method":"GET","path":"/v1/session"},"message":"redis unavailable"}

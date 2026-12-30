@@ -1,0 +1,6 @@
+192.0.2.10 - alice [28/Dec/2026:10:00:01 +0000] "GET /index.html HTTP/1.1" 200 1024
+192.0.2.11 - - [28/Dec/2026:10:00:25 +0000] "POST /api/orders HTTP/1.1" 201 412 "-" "curl/8.5.0"
+192.0.2.12 - bob [28/Dec/2026:10:01:12 +0000] "GET /api/orders/42 HTTP/1.1" 404 189 "https://example.internal/orders" "Mozilla/5.0"
+192.0.2.13 - - [28/Dec/2026:10:01:47 +0000] "POST /api/checkout HTTP/1.1" 502 512 "-" "Mozilla/5.0"
+192.0.2.10 - alice [28/Dec/2026:10:02:05 +0000] "GET /assets/app.css HTTP/1.1" 304 -
+192.0.2.14 - - [28/Dec/2026:10:02:33 +0000] "GET /api/health HTTP/1.1" 200 64 "-" "kube-probe/1.30"
